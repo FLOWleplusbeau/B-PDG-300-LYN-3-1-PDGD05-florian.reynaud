@@ -33,6 +33,7 @@ typedef struct string_s {
     int(*to_int)(const string_t *);
     char **(*split_c)(const string_t *, char);
     string_t **(*split_s)(const string_t *, char);
+    void(*print)(const string_t *);
 } string_t;
 
 void string_init(string_t *string, const char *s);
@@ -58,4 +59,6 @@ void insert_s(string_t *string, size_t pos, const string_t *str);
 int to_int(const string_t *string);
 string_t **split_s(const string_t *string, char separator);
 char **split_c(const string_t *string, char separator);
+void print(const string_t *string);
+void join_c(string_t *string, char delim, const char *const *array);
 #endif
