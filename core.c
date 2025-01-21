@@ -19,6 +19,9 @@ void string_init(string_t *string, const char *s)
     string->assign_c = &assign_c;
     string->append_s = &append_s;
     string->append_c = &append_c;
+    string->at = &char_at_pos;
+    string->clear = &clear;
+    string->length = &length;
     return;
 }
 

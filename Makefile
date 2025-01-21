@@ -8,6 +8,7 @@
 SRC	= 	core.c		\
 		assign.c	\
 		append.c	\
+		at_clear_length.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -16,6 +17,9 @@ NAME	=	libstring.a
 TEST_SRCS	=	tests/test0.c	\
 				tests/test1.c	\
 				tests/test2.c	\
+				tests/test3.c	\
+				tests/test4.c	\
+				tests/test5.c	\
 
 TEST_BIN	=	libstring_test
 
