@@ -14,6 +14,9 @@ static void string_init_2(string_t *string)
     string->find_c = &find_c;
     string->insert_c = &insert_c;
     string->insert_s = &insert_s;
+    string->to_int = &to_int;
+    string->split_c = &split_c;
+    string->split_s = &split_s;
 }
 
 void string_init(string_t *string, const char *s)

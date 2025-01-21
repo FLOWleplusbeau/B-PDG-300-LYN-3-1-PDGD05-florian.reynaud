@@ -30,6 +30,9 @@ typedef struct string_s {
     int(*find_c)(const string_t *, const char *, size_t);
     void(*insert_c)(string_t *, size_t, const char *);
     void(*insert_s)(string_t *, size_t, const string_t *);
+    int(*to_int)(const string_t *);
+    char **(*split_c)(const string_t *, char);
+    string_t **(*split_s)(const string_t *, char);
 } string_t;
 
 void string_init(string_t *string, const char *s);
@@ -52,4 +55,7 @@ int find_s(const string_t *string, const string_t *str, size_t pos);
 int find_c(const string_t *string, const char *str, size_t pos);
 void insert_c(string_t *string, size_t pos, const char *str);
 void insert_s(string_t *string, size_t pos, const string_t *str);
+int to_int(const string_t *string);
+string_t **split_s(const string_t *string, char separator);
+char **split_c(const string_t *string, char separator);
 #endif
