@@ -18,6 +18,8 @@ static void string_init_2(string_t *string)
     string->split_c = &split_c;
     string->split_s = &split_s;
     string->print = &print;
+    string->join_c = &join_c;
+    string->join_s = &join_s;
 }
 
 void string_init(string_t *string, const char *s)

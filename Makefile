@@ -14,6 +14,7 @@ SRC	= 	core.c		\
 		insert.c	\
 		int_print.c	\
 		split.c		\
+		join.c		\
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -32,6 +33,7 @@ TEST_SRCS	=	tests/test0.c	\
 				tests/test10.c	\
 				tests/test11.c	\
 				tests/test13.c	\
+				tests/test15.c	\
 
 TEST_BIN	=	libstring_test
 
