@@ -46,7 +46,7 @@ size_t copy(const string_t *string, char *s, size_t n, size_t pos)
         if (string->str[pos + i] == '\0')
             break;
     }
-    return i + 1;
+    return i;
 }
 
 const char *c_str(const string_t *string)
