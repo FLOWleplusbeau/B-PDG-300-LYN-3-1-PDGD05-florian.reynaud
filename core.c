@@ -26,7 +26,9 @@ void string_init(string_t *string, const char *s)
     string->compare_c = &compare_c;
     string->copy = copy;
     string->c_str = &c_str;
-    string->empty = empty;
+    string->empty = &empty;
+    string->find_s = &find_s;
+    string->find_c = &find_c;
     return;
 }
 
