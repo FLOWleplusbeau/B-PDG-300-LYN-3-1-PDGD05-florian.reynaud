@@ -21,6 +21,11 @@ typedef struct string_s {
     char(*at)(const string_t *, size_t);
     void(*clear)(string_t *);
     int(*length)(const string_t *);
+    int(*compare_s)(const string_t *, const string_t *);
+    int(*compare_c)(const string_t *, const char *);
+    size_t(*copy)(const string_t *, char *, size_t, size_t);
+    const char *(*c_str)(const string_t *);
+    int(*empty)(const string_t *);
 } string_t;
 
 void string_init(string_t *string, const char *s);
@@ -34,4 +39,9 @@ void append_c(string_t *string, const char *ap);
 char char_at_pos(const string_t *string, size_t pos);
 void clear(string_t *string);
 int length(const string_t *string);
+int compare_s(const string_t *string, const string_t *str);
+int compare_c(const string_t *string, const char *s);
+size_t copy(const string_t *string, char *s, size_t n, size_t pos);
+const char *c_str(const string_t *string);
+int empty(const string_t *string);
 #endif

@@ -22,6 +22,11 @@ void string_init(string_t *string, const char *s)
     string->at = &char_at_pos;
     string->clear = &clear;
     string->length = &length;
+    string->compare_s = &compare_s;
+    string->compare_c = &compare_c;
+    string->copy = copy;
+    string->c_str = &c_str;
+    string->empty = empty;
     return;
 }
 
