@@ -13,6 +13,8 @@ void string_init(string_t *string, const char *s)
     if (!string)
         return;
     string->str = strdup(s);
+    string->assign_s = &assign_s;
+    string->assign_c = &assign_c;
     return;
 }
 

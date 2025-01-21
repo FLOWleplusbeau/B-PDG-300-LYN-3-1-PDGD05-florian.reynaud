@@ -5,7 +5,8 @@
 ## Makefile
 ##
 
-SRC	= 	core.c
+SRC	= 	core.c		\
+		assign.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
