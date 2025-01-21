@@ -7,7 +7,6 @@
 
 #include <criterion/criterion.h>
 #include <stdlib.h>
-#include <string.h>
 #include "../string.h"
 
 Test(join_c, string_test_array_join_c)
@@ -16,7 +15,6 @@ Test(join_c, string_test_array_join_c)
     array[0] = strdup("Hello");
     array[1] = strdup("world");
     array[2] = strdup("!");
-    array[3] = NULL;
     string_t string;
 
     string_init(&string, "");
