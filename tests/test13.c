@@ -37,3 +37,12 @@ Test(split_s, test_string_split_s)
     free(res[2]);
     free(res);
 }
+
+static size_t arraylen(string_t **arr)
+{
+    size_t length = 0;
+
+    while (arr[length] != NULL)
+        length++;
+    return length;
+}
