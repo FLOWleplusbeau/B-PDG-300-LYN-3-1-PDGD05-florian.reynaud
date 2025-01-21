@@ -8,7 +8,7 @@
 #include "../string.h"
 #include <criterion/criterion.h>
 
-Test(string_init, test_string_assign_c)
+Test(assign_c, test_string_assign_c)
 {
     string_t s;
 
@@ -17,7 +17,7 @@ Test(string_init, test_string_assign_c)
     cr_assert_str_eq(s.str, "Hello");
 }
 
-Test(string_init, test_string_assign_s)
+Test(assign_s, test_string_assign_s)
 {
     string_t s1;
     string_t s2;

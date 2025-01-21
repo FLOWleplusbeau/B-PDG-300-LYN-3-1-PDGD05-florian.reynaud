@@ -11,8 +11,8 @@
 int main(void)
 {
     string_t s;
-    string_init(&s, "");
-    s.assign_c(&s, "Hello World");
+    string_init(&s, "Hello");
+    s.append_c(&s, " World");
     printf("%s\n", s.str);
     string_destroy(&s);
     return 0;

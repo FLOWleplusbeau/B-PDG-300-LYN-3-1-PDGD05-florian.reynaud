@@ -17,7 +17,7 @@ Test(string_init, test_string_init)
     cr_assert_str_eq(s.str, "Hello World!");
 }
 
-Test(string_init, test_string_destroy)
+Test(string_destroy, test_string_destroy)
 {
     string_t s;
 

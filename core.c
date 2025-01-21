@@ -17,6 +17,8 @@ void string_init(string_t *string, const char *s)
         string->str = strdup(s);
     string->assign_s = &assign_s;
     string->assign_c = &assign_c;
+    string->append_s = &append_s;
+    string->append_c = &append_c;
     return;
 }
 
