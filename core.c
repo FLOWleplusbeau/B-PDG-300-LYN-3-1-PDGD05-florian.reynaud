@@ -12,7 +12,9 @@ void string_init(string_t *string, const char *s)
 {
     if (!string)
         return;
-    string->str = strdup(s);
+    string->str = NULL;
+    if (s)
+        string->str = strdup(s);
     string->assign_s = &assign_s;
     string->assign_c = &assign_c;
     return;
@@ -22,7 +24,9 @@ void string_destroy(string_t *string)
 {
     if (!string)
         return;
-    if (string->str)
+    if (string->str) {
         free(string->str);
+        string->str = NULL;
+    }
     return;
 }

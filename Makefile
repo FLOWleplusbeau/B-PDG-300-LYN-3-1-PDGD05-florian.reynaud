@@ -12,6 +12,13 @@ OBJ	=	$(SRC:.c=.o)
 
 NAME	=	libstring.a
 
+TEST_SRCS	=	tests/test0.c	\
+				tests/test1.c	\
+
+TEST_BIN	=	libstring_test
+
+TEST_FLAGS	=	-lcriterion --coverage -L. -lstring
+
 all:	build
 
 build:	$(OBJ)
@@ -21,4 +28,12 @@ clean:
 	rm	-f	$(OBJ)
 
 fclean:	clean
-	rm	-f	$(NAME)
+	rm -f  $(NAME)
+	rm -f  $(TEST_BIN)
+	rm -f  $(TEST_BIN)*
+
+tests_run:	build
+	$(CC) $(TEST_SRCS) $(SRCS) -o $(TEST_BIN) $(TEST_FLAGS)
+	./$(TEST_BIN) --verbose
+	gcovr --exclude-throw-branches --exclude-unreachable-branches \
+	-e ./ -b
