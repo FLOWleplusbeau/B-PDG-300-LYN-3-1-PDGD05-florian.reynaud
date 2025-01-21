@@ -11,6 +11,7 @@ SRC	= 	core.c		\
 		at_clear_length.c	\
 		cmp_copy_c_empty.c	\
 		find.c		\
+		insert.c	\
 
 OBJ	=	$(SRC:.c=.o)
 
@@ -27,6 +28,7 @@ TEST_SRCS	=	tests/test0.c	\
 				tests/test8.c	\
 				tests/test9.c	\
 				tests/test10.c	\
+				tests/test11.c	\
 
 TEST_BIN	=	libstring_test
 

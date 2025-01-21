@@ -8,6 +8,14 @@
 #include "string.h"
 #include <stdlib.h>
 
+static void string_init_2(string_t *string)
+{
+    string->find_s = &find_s;
+    string->find_c = &find_c;
+    string->insert_c = &insert_c;
+    string->insert_s = &insert_s;
+}
+
 void string_init(string_t *string, const char *s)
 {
     if (!string)
@@ -27,8 +35,7 @@ void string_init(string_t *string, const char *s)
     string->copy = copy;
     string->c_str = &c_str;
     string->empty = &empty;
-    string->find_s = &find_s;
-    string->find_c = &find_c;
+    string_init_2(string);
     return;
 }
 
