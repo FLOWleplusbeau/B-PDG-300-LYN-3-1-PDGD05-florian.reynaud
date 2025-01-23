@@ -10,18 +10,11 @@
 
 int find_c(const string_t *string, const char *str, size_t pos)
 {
-    size_t string_size;
-    size_t str_size;
-    int i;
-    char *tmp;
+    char *tmp = NULL;
 
     if (!string || !str)
         return -1;
-    string_size = string->length(string);
-    str_size = strlen(str);
-    if (pos >= string_size || str_size > string_size)
-        return -1;
-    tmp = strstr(string->str, str);
+    tmp = strstr(string->str + pos, str);
     if (!tmp)
         return -1;
     return tmp - string->str;
