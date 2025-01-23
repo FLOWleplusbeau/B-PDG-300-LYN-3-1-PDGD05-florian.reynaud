@@ -13,6 +13,7 @@ int find_c(const string_t *string, const char *str, size_t pos)
     size_t string_size;
     size_t str_size;
     int i;
+    char *tmp;
 
     if (!string || !str)
         return -1;
@@ -20,11 +21,10 @@ int find_c(const string_t *string, const char *str, size_t pos)
     str_size = strlen(str);
     if (pos >= string_size || str_size > string_size)
         return -1;
-    for (i = pos; string->str[i] != '\0'; i++) {
-        if (strcmp(&(string->str[i]), str) == 0)
-            return i;
-    }
-    return -1;
+    tmp = strstr(string->str, str);
+    if (!tmp)
+        return -1;
+    return tmp - string->str;
 }
 
 int find_s(const string_t *string, const string_t *str, size_t pos)

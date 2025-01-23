@@ -49,3 +49,17 @@ Test(find_c, test_string_find_too_deep)
     string_init(&s, "Hello world");
     cr_assert_eq(s.find_c(&s, "d", 11), -1);
 }
+
+Test(find_c, find_ultimate_tests)
+{
+    string_t str;
+    string_init(&str, "Hello World");
+    cr_assert_eq(find_c(&str, "World", 6), 6);
+
+    cr_assert_eq(find_c(&str, "xyz", 0), -1);
+
+    cr_assert_eq(find_c(NULL, "test", 0), -1);
+
+    cr_assert_eq(find_c(&str, NULL, 0), -1);
+    string_destroy(&str);
+}
