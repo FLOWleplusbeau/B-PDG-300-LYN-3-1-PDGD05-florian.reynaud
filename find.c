@@ -12,7 +12,7 @@ int find_c(const string_t *string, const char *str, size_t pos)
 {
     char *tmp = NULL;
 
-    if (!string || !str)
+    if (!string || !str || !string->str)
         return -1;
     tmp = strstr(string->str + pos, str);
     if (!tmp)
